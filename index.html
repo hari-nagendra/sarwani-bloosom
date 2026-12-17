@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarwani in bloom</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17503c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main>
+<!-- OPENING -->
+<section id="hero" class="scene">
+  <div class="back"><h1 aria-label="Sarwani"><span aria-hidden="true">Sar<br>wan<span id="stalk">ı<b></b></span></span></h1></div>
+  <div class="front">
+    <p class="open">I could have bought you flowers. I grew these from your photographs instead.</p>
+    <p class="cue">Scroll slowly. Love, Hari</p>
+  </div>
+</section>
+
+<!-- Each flower: the first line shows with the flower, the second with her photo. Edit the words freely. -->
+<section class="scene flower" data-flower="hibiscus">
+  <div class="back"><h2>Hibiscus</h2></div>
+  <div class="front">
+    <figure><img src="photos/hibiscus.jpg" alt="Sarwani in a crimson half-sari, looking away into the garden"></figure>
+    <div class="say"><p>Opens one morning, and the whole garden has to rearrange itself around it.</p>
+    <p>Crimson silk, a gold waistband, and you looking at something else entirely.</p></div>
+  </div>
+</section>
+
+<section class="scene flower flip" data-flower="trumpet">
+  <div class="back"><h2>Golden<br>trumpet</h2></div>
+  <div class="front">
+    <figure><img src="photos/trumpet.jpg" alt="Sarwani spinning on a lawn in a pale yellow dress"></figure>
+    <div class="say"><p>Only grows in full sun.</p>
+    <p>You spun once and the whole skirt opened. I checked: that is exactly how the flower does it.</p></div>
+  </div>
+</section>
+
+<section class="scene flower" data-flower="lotus">
+  <div class="back"><h2>Lotus</h2></div>
+  <div class="front">
+    <figure><img src="photos/lotus.jpg" alt="Sarwani taking a mirror photo in a long pink gown"></figure>
+    <div class="say"><p>Layer after layer of pink, and never in a hurry.</p>
+    <p>One mirror, one phone, and more pink than the lotus managed.</p></div>
+  </div>
+</section>
+
+<section class="scene flower flip" data-flower="marigold">
+  <div class="back"><h2>Marigold</h2></div>
+  <div class="front">
+    <figure><img src="photos/marigold.jpg" alt="Sarwani smiling in a mustard floral top"></figure>
+    <div class="say"><p>The flower people hang over a door when something good is about to come through it.</p>
+    <p>That smile. I would hang it over every door I ever own.</p></div>
+  </div>
+</section>
+
+<section class="scene flower" data-flower="rose">
+  <div class="back"><h2>Rose</h2></div>
+  <div class="front">
+    <figure><img src="photos/rose.jpg" alt="Sarwani holding a large bunch of red roses"></figure>
+    <div class="say"><p>Everybody’s first choice. Fair enough.</p>
+    <p>Count the flowers in this one. I always get one more than you do.</p></div>
+  </div>
+</section>
+
+<section class="scene flower flip" data-flower="moonflower">
+  <div class="back"><h2>Moon<br>flower</h2></div>
+  <div class="front">
+    <figure><img src="photos/moonflower.jpg" alt="Sarwani in a magenta sari, setting out oil lamps at night"></figure>
+    <div class="say"><p>Waits for dark, then opens all at once.</p>
+    <p>You do the same thing with a plate of lamps.</p></div>
+  </div>
+</section>
+
+<!-- GARLAND -->
+<section id="garland">
+  <header>
+    <h2>Wildflowers</h2>
+    <p>These refused to be arranged, so I hung them over the door. Pull the garland along, and tap one to hold it closer.</p>
+  </header>
+  <div class="line" id="line" tabindex="0" role="group" aria-label="Garland of photos"></div>
+  <div class="pull"><button id="prev" type="button">Pull back</button><button id="next" type="button">Pull along</button></div>
+</section>
+
+<!-- ENDING -->
+<section id="last" class="scene">
+  <div class="back"><figure><img src="photos/frangipani.jpg" alt="Sarwani smiling, a pink frangipani tucked in her hair"></figure></div>
+  <div class="front">
+    <div class="letter">
+      <h2>Sarwani,</h2>
+      <p>The flower at the top of this page was already yours. You wear it in so many of these photos, so I put it back where I found it.</p>
+      <p>Every other petal took its colour from something you wore, or held, or lit. I didn’t have to make up a garden. I only had to look at you for long enough.</p>
+      <p class="sign">Yours, Hari</p>
+      <button id="again" type="button">Let it bloom again</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="closer" aria-label="Photo"><button type="button" id="shut">Close</button><div></div></dialog>
+
+<script src="seeds.js"></script>
+<script src="bloom.js"></script>
+</body>
+</html>

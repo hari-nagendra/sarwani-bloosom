@@ -1,0 +1,120 @@
+@font-face{font-family:"Rozha One";src:url(fonts/RozhaOne-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hind;font-weight:400;src:url(fonts/Hind-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hind;font-weight:500;src:url(fonts/Hind-500.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--show:"Rozha One","Playfair Display",Georgia,serif;--gut:max(clamp(20px,6vw,104px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{background:#17503c;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:500 clamp(18px,1.45vw,23px)/1.5 Hind,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--show);font-weight:400;line-height:.86;letter-spacing:-.015em}
+img,video{display:block;max-width:100%}
+button{font:500 17px/1 Hind,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:99px;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* The petals sit between two layers: flower names behind, words and photos in front. */
+#petals{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.scene{background:var(--bg);color:var(--ink)}
+.back,.front{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.back{z-index:0}
+.front{z-index:2;margin-top:-100vh;margin-top:-100svh}
+.flower{height:360vh}
+
+/* One ground per flower */
+#hero{--bg:#17503c;--ink:#f9c3cb}
+[data-flower=hibiscus]{--fs:13.6vw;--bg:#f4a394;--ink:#5c0519}
+[data-flower=trumpet]{--fs:12.4vw;--bg:#3f93dc;--ink:#fffbd0}
+[data-flower=lotus]{--bg:#d5e7dc;--ink:#8e1f5c}
+[data-flower=marigold]{--fs:11.4vw;--bg:#5b1a33;--ink:#f8c33a}
+[data-flower=rose]{--bg:#a5ccd9;--ink:#7c0a1c}
+[data-flower=moonflower]{--fs:13vw;--bg:#1c0710;--ink:#f7c98a}
+#last{--bg:#17503c;--ink:#fbdcdd}
+
+#hero{height:170vh}
+#hero h1{position:absolute;left:calc(var(--gut) - .03em);bottom:clamp(64px,12vh,130px);font-size:min(21.6vw,46vh);line-height:.8;white-space:nowrap}
+#hero h1 br{display:none}
+#stalk b{display:inline-block;width:0;height:0}
+#hero .open{position:absolute;left:var(--gut);top:clamp(32px,10vh,110px);max-width:16em;font-size:clamp(22px,2.3vw,38px);line-height:1.3;text-wrap:balance}
+#hero .cue{position:absolute;left:var(--gut);bottom:clamp(22px,4vh,44px)}
+
+.flower h2{position:absolute;left:var(--gut);top:50%;transform:translateY(-62%);font-size:var(--fs,16vw);white-space:nowrap}
+.flower.flip h2{left:auto;right:var(--gut);text-align:right}
+.flower figure{position:absolute;right:10vw;top:50%;height:min(82vh,60vw);aspect-ratio:3/4;transform:translateY(-50%)}
+.flower.flip figure{right:auto;left:10vw}
+.flower figure img,#last figure img{width:100%;height:100%;object-fit:cover}
+.flower figure img{opacity:0}
+.say{position:absolute;left:var(--gut);bottom:clamp(28px,9vh,96px);width:min(21em,36vw);display:grid;align-items:end}
+.flip .say{left:auto;right:var(--gut);text-align:right}
+.say p{grid-area:1/1;text-wrap:balance;justify-self:start;background:var(--bg);padding:.1em .4em 0;margin-inline:-.4em}
+.flip .say p{justify-self:end}
+.say p+p{opacity:0}
+
+/* Garland */
+#garland{position:relative;z-index:3;background:#f4b01f;color:#5c0519;padding-block:clamp(48px,8vh,100px) clamp(36px,6vh,72px);overflow:clip}
+#garland header{display:flex;flex-wrap:wrap;gap:20px 5vw;align-items:end;justify-content:space-between;padding-inline:var(--gut);margin-bottom:clamp(24px,5vh,56px)}
+#garland h2{font-size:clamp(58px,9.4vw,180px)}
+#garland header p{flex:0 1 18em}
+.line{--gap:clamp(10px,1.6vw,28px);display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-bottom:20px}
+.line::-webkit-scrollbar{display:none}
+.line.drag{cursor:grabbing;user-select:none}
+.hang{flex:none;position:relative;width:calc(var(--w) + 2*var(--gap));padding:120px var(--gap) 0}
+.hang>svg{position:absolute;top:0;left:0;width:100%;height:124px;overflow:visible}
+.hang button{position:relative;display:block;width:100%;padding:0;min-height:0;border-radius:0;background:none;transform-origin:50% -60px;transform:rotate(var(--sw,0deg));cursor:inherit}
+.hang img,.hang video{width:100%;pointer-events:none}
+.hang video{aspect-ratio:4/5;object-fit:cover;object-position:68% 50%}
+.hang:nth-child(3n+2) button{margin-top:34px}
+.hang:nth-child(3n) button{margin-top:14px}
+.hang i{position:absolute;left:50%;top:-82px;height:82px;width:2px;background:#2c5a2c}
+.pull{display:flex;gap:12px;padding-inline:var(--gut);margin-top:clamp(20px,4vh,40px)}
+.pull button,#shut{background:#5c0519;color:#ffd668}
+.pull button:hover{background:#84102c}
+
+/* Ending */
+#last{height:300vh}
+#last figure{position:absolute;right:10vw;top:50%;height:min(84vh,62vw);aspect-ratio:3/4;transform:translateY(-50%);opacity:0}
+.letter{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(25em,40vw)}
+.letter h2{font-size:clamp(52px,6.6vw,124px);margin-bottom:.34em}
+.letter p{margin-bottom:1em}
+.letter button{background:#f9c3cb;color:#123f2f;margin-top:.6em}
+.letter button:hover{background:#fff}
+
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}
+dialog::backdrop{background:#3d0312e8}
+dialog div>*{max-width:92vw;max-height:82vh;width:auto;height:auto}
+#shut{display:block;margin:6px auto 14px}
+#shut{background:#ffd668;color:#5c0519}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  body{font-size:clamp(17px,2.7vw,27px)}
+  #hero h1{font-size:min(39vw,26svh);bottom:92px;line-height:.84}
+  #hero h1 br{display:inline}
+  #hero .open{top:9svh;font-size:clamp(22px,6.2vw,34px)}
+  #hero .cue{bottom:32px}
+  .flower h2,.flower.flip h2{left:var(--gut);right:var(--gut);top:7svh;transform:none;font-size:min(20vw,10.5svh,170px);text-align:left}
+  .flower.flip h2{text-align:right}
+  .flower figure,.flower.flip figure{left:50%;right:auto;top:53%;height:min(54svh,108vw);transform:translate(-50%,-50%)}
+  .say,.flip .say{left:var(--gut);right:var(--gut);width:auto;bottom:clamp(20px,5svh,64px);min-height:4.5em;align-items:start}
+  #last figure{left:50%;right:auto;top:4svh;height:clamp(150px,100svh - 410px,min(50svh,100vw));transform:translateX(-50%)}
+  .letter{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:none;font-size:16px;line-height:1.42}
+  .letter h2{font-size:44px;margin-bottom:.25em}
+  .letter p{margin-bottom:.6em}
+  .letter button{margin-top:.2em}
+}
+
+/* A phone held sideways */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  #hero .open{font-size:20px;top:24px}
+  .letter{width:46vw;font-size:15px;line-height:1.36}
+  .letter h2{font-size:36px;margin-bottom:.25em}
+  .letter p{margin-bottom:.55em}
+  .letter button{margin-top:0;min-height:44px}
+  dialog{display:none}dialog[open]{display:flex;align-items:start;gap:14px}
+  dialog div>*{max-width:74vw;max-height:92vh}
+  #shut{margin:0}
+}
+
+/* Without WebGL the photos and words simply show. */
+.plain #petals{display:none}
+.plain .flower{height:100vh}
+.plain .flower figure img,.plain .say p+p,.plain #last figure{opacity:1!important}
+.plain .say{display:block}
+.plain .say p+p{margin-top:.8em}
