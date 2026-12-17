@@ -258,7 +258,7 @@ function frame(now){
   scenes.forEach((c,k)=>{
     const d=s-2*k, v=d<=2?smooth(1.95,2,d)*smooth(.64,.72,c.t):1-smooth(2,2.07,d);
     c.img.style.opacity=v.toFixed(3);
-    c.say[0].style.opacity=(1-smooth(.34,.42,c.t)).toFixed(3); c.say[1].style.opacity=smooth(.55,.64,c.t).toFixed(3);
+    c.say[0].style.opacity=(1-smooth(.34,.42,c.t)).toFixed(3); if(c.say[1])c.say[1].style.opacity=smooth(.55,.64,c.t).toFixed(3);
   });
   lastFig.style.opacity=smooth(.12,.4,last.q).toFixed(3);
   cv.style.opacity=(1-smooth(.74,.86,last.q)).toFixed(3);
